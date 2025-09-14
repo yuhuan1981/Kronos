@@ -55,8 +55,11 @@ class QlibDataPreprocessor:
         real_end_time = cal[adjusted_end_index]
 
         # Load data using Qlib's data loader.
-        data_df = QlibDataLoader(config=data_fields_qlib).load(
-            self.config.instrument, real_start_time, real_end_time
+        data_loader = QlibDataLoader(config=data_fields_qlib, freq=self.config.freq)
+        data_df = data_loader.load(
+            instruments=self.config.instrument,
+            start_time=real_start_time,
+            end_time=real_end_time,
         )
         data_df = data_df.stack().unstack(level=1)  # Reshape for easier access.
 
@@ -127,4 +130,5 @@ if __name__ == '__main__':
     preprocessor.initialize_qlib()
     preprocessor.load_qlib_data()
     preprocessor.prepare_dataset()
+
 
